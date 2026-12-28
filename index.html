@@ -24,7 +24,6 @@
     * { box-sizing: border-box; }
     body { margin: 0; min-width: 320px; }
     a { color: inherit; text-decoration: none; }
-    .wrap { width: min(1200px, 91%); margin: 0 auto; }
 
     header {
       height: 76px;
@@ -59,6 +58,7 @@
     }
     nav { display: flex; gap: 32px; font-size: 13px; }
     nav a:hover, footer a:hover { color: var(--orange); }
+
     .contact-button {
       border: 1px solid var(--ink);
       padding: 12px 16px;
@@ -72,12 +72,13 @@
     .hero {
       min-height: 700px;
       display: grid;
-      grid-template-columns: 1.1fr .9fr;
+      grid-template-columns: 1fr;
       align-items: center;
-      gap: 24px;
       padding: 90px 4.5%;
       overflow: hidden;
     }
+    .hero-copy { max-width: 850px; }
+
     .eyebrow, .kicker {
       color: var(--green);
       font: 11px monospace;
@@ -92,8 +93,9 @@
       border-radius: 50%;
       background: var(--orange);
     }
+
     h1 {
-      max-width: 730px;
+      max-width: 800px;
       margin: 28px 0;
       font-size: clamp(54px, 7vw, 92px);
       line-height: .98;
@@ -104,12 +106,14 @@
       font-family: Georgia, serif;
       font-weight: normal;
     }
+
     .intro {
       max-width: 560px;
       color: #555951;
       font-size: 16px;
       line-height: 1.75;
     }
+
     .actions { display: flex; align-items: center; gap: 30px; margin-top: 32px; }
     .button {
       display: inline-flex;
@@ -132,78 +136,6 @@
       letter-spacing: .08em;
       text-transform: uppercase;
     }
-
-    .machine {
-      position: relative;
-      width: min(42vw, 500px);
-      aspect-ratio: 1;
-      justify-self: center;
-      display: grid;
-      place-items: center;
-      border: 1px solid rgba(27,29,27,.16);
-      border-radius: 50%;
-    }
-    .machine::before, .machine::after {
-      content: "";
-      position: absolute;
-      border: 1px solid rgba(27,29,27,.16);
-      border-radius: 50%;
-    }
-    .machine::before { inset: 12%; }
-    .machine::after { inset: 24%; border-style: dashed; }
-    .rotor {
-      position: relative;
-      width: 34%;
-      aspect-ratio: 1;
-      display: grid;
-      place-items: center;
-      border: 8px solid var(--green);
-      border-radius: 50%;
-      background: var(--paper);
-      box-shadow: inset 0 0 0 14px rgba(29,73,61,.12);
-      animation: spin 24s linear infinite;
-    }
-    .rotor::before {
-      content: "";
-      width: 36%;
-      aspect-ratio: 1;
-      border-radius: 50%;
-      background: var(--orange);
-    }
-    .pole {
-      position: absolute;
-      width: 14%;
-      height: 38%;
-      left: 43%;
-      top: -24%;
-      border-radius: 50%;
-      background: var(--green);
-      transform-origin: 50% 180%;
-    }
-    .pole:nth-child(2) { transform: rotate(90deg); }
-    .pole:nth-child(3) { transform: rotate(180deg); }
-    .pole:nth-child(4) { transform: rotate(270deg); }
-    .magnet-label {
-      position: absolute;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font: 10px monospace;
-      text-transform: uppercase;
-    }
-    .magnet-label b {
-      display: grid;
-      place-items: center;
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: var(--ink);
-      color: white;
-    }
-    .north { top: 16%; left: 9%; }
-    .south { right: 7%; bottom: 17%; }
-    @keyframes spin { to { transform: rotate(360deg); } }
 
     .stats {
       display: grid;
@@ -282,7 +214,12 @@
     h3 { margin: 12px 0; font-size: 22px; }
     .project-copy p { color: var(--muted); font-size: 13px; line-height: 1.7; }
     .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 20px; }
-    .tags span { border: 1px solid var(--line); border-radius: 20px; padding: 6px 9px; font: 10px monospace; }
+    .tags span {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 6px 9px;
+      font: 10px monospace;
+    }
 
     .about {
       display: grid;
@@ -322,7 +259,11 @@
     .about-copy .kicker { color: #e7b59d; }
     .about-copy h2 { margin: 16px 0 28px; }
     .about-copy h2 em { color: #e7b59d; }
-    .about-copy > p:not(.kicker) { color: rgba(255,255,255,.76); font-size: 14px; line-height: 1.8; }
+    .about-copy > p:not(.kicker) {
+      color: rgba(255,255,255,.76);
+      font-size: 14px;
+      line-height: 1.8;
+    }
     .about-copy .text-link { display: inline-block; margin-top: 18px; }
 
     .skills { border-top: 1px solid var(--line); }
@@ -336,7 +277,13 @@
     }
     .skill-number { color: var(--orange); font: 11px monospace; }
     .skill h3 { margin: 0; }
-    .skill p { max-width: 500px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .skill p {
+      max-width: 500px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
 
     .contact {
       padding: 100px 20px;
@@ -346,7 +293,12 @@
     }
     .contact h2 { margin: 18px 0 30px; }
     .contact h2 em { color: var(--orange); }
-    .email { display: inline-block; border-bottom: 1px solid; padding-bottom: 8px; font-size: 18px; }
+    .email {
+      display: inline-block;
+      border-bottom: 1px solid;
+      padding-bottom: 8px;
+      font-size: 18px;
+    }
 
     footer {
       display: flex;
@@ -365,17 +317,20 @@
 
     @media (max-width: 800px) {
       nav { display: none; }
-      .hero { min-height: 680px; grid-template-columns: 1fr; }
-      .machine { position: absolute; right: -180px; width: 400px; opacity: .25; }
-      .hero-copy { position: relative; z-index: 1; }
+      .hero { min-height: 680px; }
       .stats { grid-template-columns: repeat(2, 1fr); }
       .stats div:nth-child(2) { border-right: 0; }
       .stats div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
       .projects { grid-template-columns: 1fr; }
       .project-art { height: 300px; }
       .about { grid-template-columns: 1fr; }
-      .blueprint { min-height: 340px; border-right: 0; border-bottom: 1px solid rgba(255,255,255,.2); }
+      .blueprint {
+        min-height: 340px;
+        border-right: 0;
+        border-bottom: 1px solid rgba(255,255,255,.2);
+      }
     }
+
     @media (max-width: 540px) {
       header { height: 68px; padding: 0 20px; }
       .brand-name { display: none; }
@@ -394,8 +349,9 @@
       footer { align-items: flex-start; flex-direction: column; }
       footer div { flex-wrap: wrap; }
     }
+
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; }
+      *, *::before, *::after { scroll-behavior: auto !important; }
     }
   </style>
 </head>
@@ -428,14 +384,6 @@
           <a class="text-link" href="#about">About me →</a>
         </div>
       </div>
-
-      <div class="machine" aria-label="Animated electromagnetic machine illustration">
-        <span class="magnet-label north"><b>N</b> North</span>
-        <span class="magnet-label south"><b>S</b> South</span>
-        <div class="rotor">
-          <i class="pole"></i><i class="pole"></i><i class="pole"></i><i class="pole"></i>
-        </div>
-      </div>
     </section>
 
     <div class="stats" aria-label="Engineering focus">
@@ -458,8 +406,10 @@
         <article class="project">
           <div class="project-art">
             <svg viewBox="0 0 200 160" fill="none" stroke="currentColor" stroke-width="2" aria-label="Motor illustration">
-              <circle cx="100" cy="80" r="63"/><circle cx="100" cy="80" r="42"/>
-              <circle cx="100" cy="80" r="15"/><path d="M100 17v126M37 80h126M55 35l90 90M145 35l-90 90"/>
+              <circle cx="100" cy="80" r="63"/>
+              <circle cx="100" cy="80" r="42"/>
+              <circle cx="100" cy="80" r="15"/>
+              <path d="M100 17v126M37 80h126M55 35l90 90M145 35l-90 90"/>
             </svg>
             <small>Project study</small>
           </div>
@@ -476,7 +426,8 @@
             <svg viewBox="0 0 200 160" fill="none" stroke="currentColor" stroke-width="2" aria-label="Generator illustration">
               <rect x="28" y="35" width="144" height="90" rx="45"/>
               <rect x="52" y="54" width="96" height="52" rx="26"/>
-              <circle cx="100" cy="80" r="19"/><path d="M100 61v38M81 80h38"/>
+              <circle cx="100" cy="80" r="19"/>
+              <path d="M100 61v38M81 80h38"/>
             </svg>
             <small>Project study</small>
           </div>
@@ -544,7 +495,7 @@
         </article>
         <article class="skill">
           <span class="skill-number">02</span>
-          <h3>Solenoids & Actuators</h3>
+          <h3>Solenoids &amp; Actuators</h3>
           <p>Coil and core design, force and stroke analysis, saturation considerations, and performance validation.</p>
         </article>
         <article class="skill">
