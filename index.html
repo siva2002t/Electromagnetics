@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio of Tummalapalli Siva Krishna, Electromagnetic Engineer.">
+  <title>Tummalapalli Siva Krishna — Electromagnetic Engineer</title>
+
+  <style>
+    :root {
+      --ink: #1b1d1b;
+      --paper: #f3f1e9;
+      --white: #fbfaf5;
+      --line: #d4d2c8;
+      --green: #1d493d;
+      --orange: #ef7748;
+      --muted: #666961;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      scroll-behavior: smooth;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1200px, 91%); margin: 0 auto; }
+
+    header {
+      height: 76px;
+      position: sticky;
+      z-index: 10;
+      top: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4.5%;
+      border-bottom: 1px solid var(--line);
+      background: rgba(243, 241, 233, .95);
+      backdrop-filter: blur(12px);
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--ink);
+      border-radius: 50%;
+      font: 11px monospace;
+    }
+    .brand-name {
+      font-size: 11px;
+      line-height: 1.4;
+      font-weight: bold;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    nav { display: flex; gap: 32px; font-size: 13px; }
+    nav a:hover, footer a:hover { color: var(--orange); }
+    .contact-button {
+      border: 1px solid var(--ink);
+      padding: 12px 16px;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .contact-button:hover { background: var(--ink); color: var(--white); }
+
+    .hero {
+      min-height: 700px;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: center;
+      gap: 24px;
+      padding: 90px 4.5%;
+      overflow: hidden;
+    }
+    .eyebrow, .kicker {
+      color: var(--green);
+      font: 11px monospace;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .eyebrow { display: flex; align-items: center; gap: 10px; }
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--orange);
+    }
+    h1 {
+      max-width: 730px;
+      margin: 28px 0;
+      font-size: clamp(54px, 7vw, 92px);
+      line-height: .98;
+      letter-spacing: -.065em;
+    }
+    h1 em, h2 em {
+      color: var(--green);
+      font-family: Georgia, serif;
+      font-weight: normal;
+    }
+    .intro {
+      max-width: 560px;
+      color: #555951;
+      font-size: 16px;
+      line-height: 1.75;
+    }
+    .actions { display: flex; align-items: center; gap: 30px; margin-top: 32px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 24px;
+      padding: 17px 20px;
+      background: var(--ink);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .button:hover { background: var(--green); }
+    .text-link {
+      border-bottom: 1px solid;
+      padding-bottom: 6px;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .machine {
+      position: relative;
+      width: min(42vw, 500px);
+      aspect-ratio: 1;
+      justify-self: center;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(27,29,27,.16);
+      border-radius: 50%;
+    }
+    .machine::before, .machine::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(27,29,27,.16);
+      border-radius: 50%;
+    }
+    .machine::before { inset: 12%; }
+    .machine::after { inset: 24%; border-style: dashed; }
+    .rotor {
+      position: relative;
+      width: 34%;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border: 8px solid var(--green);
+      border-radius: 50%;
+      background: var(--paper);
+      box-shadow: inset 0 0 0 14px rgba(29,73,61,.12);
+      animation: spin 24s linear infinite;
+    }
+    .rotor::before {
+      content: "";
+      width: 36%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--orange);
+    }
+    .pole {
+      position: absolute;
+      width: 14%;
+      height: 38%;
+      left: 43%;
+      top: -24%;
+      border-radius: 50%;
+      background: var(--green);
+      transform-origin: 50% 180%;
+    }
+    .pole:nth-child(2) { transform: rotate(90deg); }
+    .pole:nth-child(3) { transform: rotate(180deg); }
+    .pole:nth-child(4) { transform: rotate(270deg); }
+    .magnet-label {
+      position: absolute;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font: 10px monospace;
+      text-transform: uppercase;
+    }
+    .magnet-label b {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: white;
+    }
+    .north { top: 16%; left: 9%; }
+    .south { right: 7%; bottom: 17%; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      margin: 0 4.5%;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .stats div {
+      min-height: 100px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px;
+      border-right: 1px solid var(--line);
+    }
+    .stats div:last-child { border-right: 0; }
+    .stats strong { color: var(--green); font: 26px monospace; }
+    .stats span {
+      max-width: 100px;
+      font-size: 10px;
+      line-height: 1.5;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    section.content { padding: 100px 4.5%; }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+    h2 {
+      margin: 10px 0 0;
+      font-size: clamp(38px, 5vw, 64px);
+      line-height: 1;
+      letter-spacing: -.055em;
+    }
+    .section-heading > p {
+      max-width: 350px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .project { border: 1px solid var(--line); background: var(--white); }
+    .project-art {
+      height: 250px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+      color: var(--green);
+      background: #dedfd5;
+      border-bottom: 1px solid var(--line);
+    }
+    .project:nth-child(2) .project-art { color: #47656a; background: #d9dfdf; }
+    .project:nth-child(3) .project-art { color: #81513e; background: #e5dcd2; }
+    .project-art svg { width: 75%; height: 75%; }
+    .project-art small {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      border: 1px solid currentColor;
+      border-radius: 20px;
+      padding: 7px 10px;
+      font: 10px monospace;
+      text-transform: uppercase;
+    }
+    .project-copy { padding: 24px; }
+    .project-copy .kicker { color: var(--orange); font-size: 10px; }
+    h3 { margin: 12px 0; font-size: 22px; }
+    .project-copy p { color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 20px; }
+    .tags span { border: 1px solid var(--line); border-radius: 20px; padding: 6px 9px; font: 10px monospace; }
+
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--green);
+      color: var(--white);
+    }
+    .blueprint {
+      min-height: 480px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border-right: 1px solid rgba(255,255,255,.2);
+      background-image:
+        linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+    .coil { display: flex; align-items: center; }
+    .coil span {
+      width: 38px;
+      height: 150px;
+      margin-left: -8px;
+      border: 2px solid rgba(255,255,255,.7);
+      border-radius: 50%;
+    }
+    .blueprint p {
+      position: absolute;
+      left: 8%;
+      bottom: 5%;
+      font: 10px/1.8 monospace;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .about-copy { align-self: center; padding: 70px 10%; }
+    .about-copy .kicker { color: #e7b59d; }
+    .about-copy h2 { margin: 16px 0 28px; }
+    .about-copy h2 em { color: #e7b59d; }
+    .about-copy > p:not(.kicker) { color: rgba(255,255,255,.76); font-size: 14px; line-height: 1.8; }
+    .about-copy .text-link { display: inline-block; margin-top: 18px; }
+
+    .skills { border-top: 1px solid var(--line); }
+    .skill {
+      display: grid;
+      grid-template-columns: 60px 1fr 1.5fr;
+      align-items: center;
+      gap: 20px;
+      padding: 28px 8px;
+      border-bottom: 1px solid var(--line);
+    }
+    .skill-number { color: var(--orange); font: 11px monospace; }
+    .skill h3 { margin: 0; }
+    .skill p { max-width: 500px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+
+    .contact {
+      padding: 100px 20px;
+      text-align: center;
+      background: var(--white);
+      border-top: 1px solid var(--line);
+    }
+    .contact h2 { margin: 18px 0 30px; }
+    .contact h2 em { color: var(--orange); }
+    .email { display: inline-block; border-bottom: 1px solid; padding-bottom: 8px; font-size: 18px; }
+
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 28px 4.5%;
+      background: var(--ink);
+      color: var(--white);
+      font: 10px monospace;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    footer p { margin: 0; }
+    footer div { display: flex; gap: 22px; }
+
+    @media (max-width: 800px) {
+      nav { display: none; }
+      .hero { min-height: 680px; grid-template-columns: 1fr; }
+      .machine { position: absolute; right: -180px; width: 400px; opacity: .25; }
+      .hero-copy { position: relative; z-index: 1; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .stats div:nth-child(2) { border-right: 0; }
+      .stats div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .projects { grid-template-columns: 1fr; }
+      .project-art { height: 300px; }
+      .about { grid-template-columns: 1fr; }
+      .blueprint { min-height: 340px; border-right: 0; border-bottom: 1px solid rgba(255,255,255,.2); }
+    }
+    @media (max-width: 540px) {
+      header { height: 68px; padding: 0 20px; }
+      .brand-name { display: none; }
+      .hero { min-height: 620px; padding: 80px 20px; }
+      h1 { font-size: clamp(50px, 14vw, 70px); }
+      .actions { align-items: flex-start; flex-direction: column; gap: 20px; }
+      .stats { margin: 0 20px; }
+      .stats div { padding: 12px 8px; }
+      .stats strong { font-size: 22px; }
+      section.content { padding: 75px 20px; }
+      .section-heading { display: block; }
+      .section-heading > p { margin-top: 20px; }
+      .skill { grid-template-columns: 35px 1fr; gap: 12px; }
+      .skill p { grid-column: 2; }
+      .about-copy { padding: 65px 20px; }
+      footer { align-items: flex-start; flex-direction: column; }
+      footer div { flex-wrap: wrap; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <a class="brand" href="#top">
+      <span class="brand-mark">TSK</span>
+      <span class="brand-name">Tummalapalli<br>Siva Krishna</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#skills">Capabilities</a>
+    </nav>
+    <a class="contact-button" href="mailto:your.email@example.com">Get in touch ↗</a>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Electromagnetic Engineer</p>
+        <h1>Designing motion<br>through <em>magnetism.</em></h1>
+        <p class="intro">
+          I work on motors, generators, solenoids, and sensor systems—bringing
+          electromagnetic design together with practical, hands-on engineering.
+        </p>
+        <div class="actions">
+          <a class="button" href="#work">Explore my work ↓</a>
+          <a class="text-link" href="#about">About me →</a>
+        </div>
+      </div>
+
+      <div class="machine" aria-label="Animated electromagnetic machine illustration">
+        <span class="magnet-label north"><b>N</b> North</span>
+        <span class="magnet-label south"><b>S</b> South</span>
+        <div class="rotor">
+          <i class="pole"></i><i class="pole"></i><i class="pole"></i><i class="pole"></i>
+        </div>
+      </div>
+    </section>
+
+    <div class="stats" aria-label="Engineering focus">
+      <div><strong>03</strong><span>Core disciplines</span></div>
+      <div><strong>EM</strong><span>Electromagnetic design</span></div>
+      <div><strong>FEA</strong><span>Simulation-led design</span></div>
+      <div><strong>LAB</strong><span>Hands-on validation</span></div>
+    </div>
+
+    <section class="content" id="work">
+      <div class="section-heading">
+        <div>
+          <p class="kicker">01 / Selected work</p>
+          <h2>From field to form.</h2>
+        </div>
+        <p>Use these cards to present your projects, design process, tools, and what you learned through testing.</p>
+      </div>
+
+      <div class="projects">
+        <article class="project">
+          <div class="project-art">
+            <svg viewBox="0 0 200 160" fill="none" stroke="currentColor" stroke-width="2" aria-label="Motor illustration">
+              <circle cx="100" cy="80" r="63"/><circle cx="100" cy="80" r="42"/>
+              <circle cx="100" cy="80" r="15"/><path d="M100 17v126M37 80h126M55 35l90 90M145 35l-90 90"/>
+            </svg>
+            <small>Project study</small>
+          </div>
+          <div class="project-copy">
+            <p class="kicker">Machine design</p>
+            <h3>Electric Motor</h3>
+            <p>Describe the motor design challenge, your approach to electromagnetic sizing, and what you learned from analysis or prototyping.</p>
+            <div class="tags"><span>Motor design</span><span>FEA</span><span>Prototyping</span></div>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-art">
+            <svg viewBox="0 0 200 160" fill="none" stroke="currentColor" stroke-width="2" aria-label="Generator illustration">
+              <rect x="28" y="35" width="144" height="90" rx="45"/>
+              <rect x="52" y="54" width="96" height="52" rx="26"/>
+              <circle cx="100" cy="80" r="19"/><path d="M100 61v38M81 80h38"/>
+            </svg>
+            <small>Project study</small>
+          </div>
+          <div class="project-copy">
+            <p class="kicker">Generator systems</p>
+            <h3>Generator Design</h3>
+            <p>Outline your generator concept, magnetic circuit decisions, performance goals, and any simulation or test results you can share.</p>
+            <div class="tags"><span>Magnetic circuits</span><span>Analysis</span><span>Testing</span></div>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-art">
+            <svg viewBox="0 0 200 160" fill="none" stroke="currentColor" stroke-width="2" aria-label="Solenoid illustration">
+              <rect x="30" y="49" width="130" height="62" rx="31"/>
+              <path d="M56 50v60M70 50v60M84 50v60M98 50v60M112 50v60M126 50v60M160 80h30m-10-10 10 10-10 10"/>
+            </svg>
+            <small>Project study</small>
+          </div>
+          <div class="project-copy">
+            <p class="kicker">Actuator design</p>
+            <h3>Solenoid Actuator</h3>
+            <p>Share the force and stroke requirements, coil or core design choices, and how you validated the actuator’s behavior.</p>
+            <div class="tags"><span>Solenoid design</span><span>Force analysis</span><span>Validation</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="blueprint">
+        <div class="coil"><span></span><span></span><span></span><span></span><span></span></div>
+        <p>Electromagnetic systems<br>by Tummalapalli Siva Krishna</p>
+      </div>
+      <div class="about-copy">
+        <p class="kicker">02 / About</p>
+        <h2>Where theory becomes<br><em>something you can test.</em></h2>
+        <p>
+          I am an electromagnetic engineer interested in machine design and
+          electromechanical systems. I combine engineering fundamentals,
+          analysis, and hands-on experience to understand how designs behave
+          in real applications.
+        </p>
+        <p>
+          My areas of interest include motors, generators, solenoids, and
+          magnetic sensor design. Add a few specific examples of your own
+          experience here to make this section personal.
+        </p>
+        <a class="text-link" href="mailto:your.email@example.com">Start a conversation →</a>
+      </div>
+    </section>
+
+    <section class="content" id="skills">
+      <div class="section-heading">
+        <div>
+          <p class="kicker">03 / Capabilities</p>
+          <h2>What I work on.</h2>
+        </div>
+      </div>
+      <div class="skills">
+        <article class="skill">
+          <span class="skill-number">01</span>
+          <h3>Machine Design</h3>
+          <p>Motor and generator concepts, magnetic sizing, winding design, electromagnetic analysis, and design iteration.</p>
+        </article>
+        <article class="skill">
+          <span class="skill-number">02</span>
+          <h3>Solenoids & Actuators</h3>
+          <p>Coil and core design, force and stroke analysis, saturation considerations, and performance validation.</p>
+        </article>
+        <article class="skill">
+          <span class="skill-number">03</span>
+          <h3>Sensor Design</h3>
+          <p>Magnetic sensing concepts, sensor positioning, calibration, instrumentation, and application-focused testing.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <p class="kicker">04 / Contact</p>
+      <h2>Let’s build something<br><em>electromagnetic.</em></h2>
+      <a class="email" href="mailto:your.email@example.com">your.email@example.com ↗</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> Tummalapalli Siva Krishna</p>
+    <div>
+      <!-- Replace these # links with your profile URLs. -->
+      <a href="#">LinkedIn ↗</a>
+      <a href="#">GitHub ↗</a>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
