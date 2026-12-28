@@ -56,6 +56,7 @@
       letter-spacing: .08em;
       text-transform: uppercase;
     }
+
     nav { display: flex; gap: 32px; font-size: 13px; }
     nav a:hover, footer a:hover { color: var(--orange); }
 
@@ -67,7 +68,10 @@
       letter-spacing: .08em;
       text-transform: uppercase;
     }
-    .contact-button:hover { background: var(--ink); color: var(--white); }
+    .contact-button:hover {
+      background: var(--ink);
+      color: var(--white);
+    }
 
     .hero {
       min-height: 700px;
@@ -77,7 +81,7 @@
       padding: 90px 4.5%;
       overflow: hidden;
     }
-    .hero-copy { max-width: 850px; }
+    .hero-copy { max-width: 1000px; }
 
     .eyebrow, .kicker {
       color: var(--green);
@@ -95,16 +99,25 @@
     }
 
     h1 {
-      max-width: 800px;
+      max-width: 1000px;
       margin: 28px 0;
+      font-family: Arial, Helvetica, sans-serif;
       font-size: clamp(54px, 7vw, 92px);
+      font-weight: bold;
+      font-style: normal;
       line-height: .98;
       letter-spacing: -.065em;
     }
-    h1 em, h2 em {
-      color: var(--green);
-      font-family: Georgia, serif;
-      font-weight: normal;
+
+    .journey {
+      display: block;
+      margin-top: 18px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: inherit;
+      font-weight: inherit;
+      font-style: normal;
+      letter-spacing: inherit;
+      line-height: inherit;
     }
 
     .intro {
@@ -114,7 +127,13 @@
       line-height: 1.75;
     }
 
-    .actions { display: flex; align-items: center; gap: 30px; margin-top: 32px; }
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      margin-top: 32px;
+    }
+
     .button {
       display: inline-flex;
       align-items: center;
@@ -128,6 +147,7 @@
       text-transform: uppercase;
     }
     .button:hover { background: var(--green); }
+
     .text-link {
       border-bottom: 1px solid;
       padding-bottom: 6px;
@@ -163,6 +183,7 @@
     }
 
     section.content { padding: 100px 4.5%; }
+
     .section-heading {
       display: flex;
       align-items: end;
@@ -170,12 +191,14 @@
       gap: 30px;
       margin-bottom: 40px;
     }
+
     h2 {
       margin: 10px 0 0;
       font-size: clamp(38px, 5vw, 64px);
       line-height: 1;
       letter-spacing: -.055em;
     }
+
     .section-heading > p {
       max-width: 350px;
       margin: 0;
@@ -184,8 +207,13 @@
       line-height: 1.7;
     }
 
-    .projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
     .project { border: 1px solid var(--line); background: var(--white); }
+
     .project-art {
       height: 250px;
       display: grid;
@@ -196,9 +224,16 @@
       background: #dedfd5;
       border-bottom: 1px solid var(--line);
     }
-    .project:nth-child(2) .project-art { color: #47656a; background: #d9dfdf; }
-    .project:nth-child(3) .project-art { color: #81513e; background: #e5dcd2; }
+    .project:nth-child(2) .project-art {
+      color: #47656a;
+      background: #d9dfdf;
+    }
+    .project:nth-child(3) .project-art {
+      color: #81513e;
+      background: #e5dcd2;
+    }
     .project-art svg { width: 75%; height: 75%; }
+
     .project-art small {
       position: absolute;
       right: 14px;
@@ -209,11 +244,23 @@
       font: 10px monospace;
       text-transform: uppercase;
     }
+
     .project-copy { padding: 24px; }
     .project-copy .kicker { color: var(--orange); font-size: 10px; }
     h3 { margin: 12px 0; font-size: 22px; }
-    .project-copy p { color: var(--muted); font-size: 13px; line-height: 1.7; }
-    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 20px; }
+
+    .project-copy p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 20px;
+    }
     .tags span {
       border: 1px solid var(--line);
       border-radius: 20px;
@@ -227,6 +274,7 @@
       background: var(--green);
       color: var(--white);
     }
+
     .blueprint {
       min-height: 480px;
       position: relative;
@@ -239,6 +287,7 @@
         linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
       background-size: 36px 36px;
     }
+
     .coil { display: flex; align-items: center; }
     .coil span {
       width: 38px;
@@ -247,6 +296,7 @@
       border: 2px solid rgba(255,255,255,.7);
       border-radius: 50%;
     }
+
     .blueprint p {
       position: absolute;
       left: 8%;
@@ -255,10 +305,12 @@
       letter-spacing: .08em;
       text-transform: uppercase;
     }
+
     .about-copy { align-self: center; padding: 70px 10%; }
     .about-copy .kicker { color: #e7b59d; }
     .about-copy h2 { margin: 16px 0 28px; }
     .about-copy h2 em { color: #e7b59d; }
+
     .about-copy > p:not(.kicker) {
       color: rgba(255,255,255,.76);
       font-size: 14px;
@@ -277,6 +329,7 @@
     }
     .skill-number { color: var(--orange); font: 11px monospace; }
     .skill h3 { margin: 0; }
+
     .skill p {
       max-width: 500px;
       margin: 0;
@@ -293,6 +346,7 @@
     }
     .contact h2 { margin: 18px 0 30px; }
     .contact h2 em { color: var(--orange); }
+
     .email {
       display: inline-block;
       border-bottom: 1px solid;
@@ -320,7 +374,9 @@
       .hero { min-height: 680px; }
       .stats { grid-template-columns: repeat(2, 1fr); }
       .stats div:nth-child(2) { border-right: 0; }
-      .stats div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .stats div:nth-child(-n+2) {
+        border-bottom: 1px solid var(--line);
+      }
       .projects { grid-template-columns: 1fr; }
       .project-art { height: 300px; }
       .about { grid-template-columns: 1fr; }
@@ -336,7 +392,11 @@
       .brand-name { display: none; }
       .hero { min-height: 620px; padding: 80px 20px; }
       h1 { font-size: clamp(50px, 14vw, 70px); }
-      .actions { align-items: flex-start; flex-direction: column; gap: 20px; }
+      .actions {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 20px;
+      }
       .stats { margin: 0 20px; }
       .stats div { padding: 12px 8px; }
       .stats strong { font-size: 22px; }
@@ -351,7 +411,9 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; }
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+      }
     }
   </style>
 </head>
@@ -362,23 +424,33 @@
       <span class="brand-mark">TSK</span>
       <span class="brand-name">Tummalapalli<br>Siva Krishna</span>
     </a>
+
     <nav aria-label="Main navigation">
       <a href="#work">Work</a>
       <a href="#about">About</a>
       <a href="#skills">Capabilities</a>
     </nav>
-    <a class="contact-button" href="mailto:siva2002t@gmail.com">Get in touch ↗</a>
+
+    <a class="contact-button" href="mailto:siva2002t@gmail.com">
+      Get in touch ↗
+    </a>
   </header>
 
   <main id="top">
     <section class="hero">
       <div class="hero-copy">
         <p class="eyebrow">Electromagnetic Engineer</p>
-        <h1>Designing motion<br>through <em>magnetism.</em></h1>
+
+        <h1>
+          Designing motion through magnetism.
+          <span class="journey">From the classroom to the industry.</span>
+        </h1>
+
         <p class="intro">
           I work on motors, generators, solenoids, and sensor systems—bringing
           electromagnetic design together with practical, hands-on engineering.
         </p>
+
         <div class="actions">
           <a class="button" href="#work">Explore my work ↓</a>
           <a class="text-link" href="#about">About me →</a>
@@ -399,7 +471,10 @@
           <p class="kicker">01 / Selected work</p>
           <h2>From field to form.</h2>
         </div>
-        <p>Use these cards to present your projects, design process, tools, and what you learned through testing.</p>
+        <p>
+          Use these cards to present your projects, design process, tools,
+          and what you learned through testing.
+        </p>
       </div>
 
       <div class="projects">
@@ -413,11 +488,20 @@
             </svg>
             <small>Project study</small>
           </div>
+
           <div class="project-copy">
             <p class="kicker">Machine design</p>
             <h3>Electric Motor</h3>
-            <p>Describe the motor design challenge, your approach to electromagnetic sizing, and what you learned from analysis or prototyping.</p>
-            <div class="tags"><span>Motor design</span><span>FEA</span><span>Prototyping</span></div>
+            <p>
+              Describe the motor design challenge, your approach to
+              electromagnetic sizing, and what you learned from analysis
+              or prototyping.
+            </p>
+            <div class="tags">
+              <span>Motor design</span>
+              <span>FEA</span>
+              <span>Prototyping</span>
+            </div>
           </div>
         </article>
 
@@ -431,11 +515,19 @@
             </svg>
             <small>Project study</small>
           </div>
+
           <div class="project-copy">
             <p class="kicker">Generator systems</p>
             <h3>Generator Design</h3>
-            <p>Outline your generator concept, magnetic circuit decisions, performance goals, and any simulation or test results you can share.</p>
-            <div class="tags"><span>Magnetic circuits</span><span>Analysis</span><span>Testing</span></div>
+            <p>
+              Outline your generator concept, magnetic circuit decisions,
+              performance goals, and any simulation or test results.
+            </p>
+            <div class="tags">
+              <span>Magnetic circuits</span>
+              <span>Analysis</span>
+              <span>Testing</span>
+            </div>
           </div>
         </article>
 
@@ -447,11 +539,19 @@
             </svg>
             <small>Project study</small>
           </div>
+
           <div class="project-copy">
             <p class="kicker">Actuator design</p>
             <h3>Solenoid Actuator</h3>
-            <p>Share the force and stroke requirements, coil or core design choices, and how you validated the actuator’s behavior.</p>
-            <div class="tags"><span>Solenoid design</span><span>Force analysis</span><span>Validation</span></div>
+            <p>
+              Share the force and stroke requirements, coil or core design
+              choices, and how you validated the actuator’s behavior.
+            </p>
+            <div class="tags">
+              <span>Solenoid design</span>
+              <span>Force analysis</span>
+              <span>Validation</span>
+            </div>
           </div>
         </article>
       </div>
@@ -459,24 +559,31 @@
 
     <section class="about" id="about">
       <div class="blueprint">
-        <div class="coil"><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="coil">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
         <p>Electromagnetic systems<br>by Tummalapalli Siva Krishna</p>
       </div>
+
       <div class="about-copy">
         <p class="kicker">02 / About</p>
-        <h2>Where theory becomes<br><em>something you can test.</em></h2>
+        <h2>Where theory becomes<br>something you can test.</h2>
+
         <p>
           I am an electromagnetic engineer interested in machine design and
           electromechanical systems. I combine engineering fundamentals,
           analysis, and hands-on experience to understand how designs behave
           in real applications.
         </p>
+
         <p>
           My areas of interest include motors, generators, solenoids, and
-          magnetic sensor design. Add a few specific examples of your own
-          experience here to make this section personal.
+          magnetic sensor design.
         </p>
-        <a class="text-link" href="mailto:siva2002t@gmail.com">Start a conversation →</a>
+
+        <a class="text-link" href="mailto:siva2002t@gmail.com">
+          Start a conversation →
+        </a>
       </div>
     </section>
 
@@ -487,36 +594,49 @@
           <h2>What I work on.</h2>
         </div>
       </div>
+
       <div class="skills">
         <article class="skill">
           <span class="skill-number">01</span>
           <h3>Machine Design</h3>
-          <p>Motor and generator concepts, magnetic sizing, winding design, electromagnetic analysis, and design iteration.</p>
+          <p>
+            Motor and generator concepts, magnetic sizing, winding design,
+            electromagnetic analysis, and design iteration.
+          </p>
         </article>
+
         <article class="skill">
           <span class="skill-number">02</span>
           <h3>Solenoids &amp; Actuators</h3>
-          <p>Coil and core design, force and stroke analysis, saturation considerations, and performance validation.</p>
+          <p>
+            Coil and core design, force and stroke analysis, saturation
+            considerations, and performance validation.
+          </p>
         </article>
+
         <article class="skill">
           <span class="skill-number">03</span>
           <h3>Sensor Design</h3>
-          <p>Magnetic sensing concepts, sensor positioning, calibration, instrumentation, and application-focused testing.</p>
+          <p>
+            Magnetic sensing concepts, sensor positioning, calibration,
+            instrumentation, and application-focused testing.
+          </p>
         </article>
       </div>
     </section>
 
     <section class="contact" id="contact">
       <p class="kicker">04 / Contact</p>
-      <h2>Let’s build something<br><em>electromagnetic.</em></h2>
-      <a class="email" href="mailto:siva2002t@gmail.com">siva2002t@gmail.com ↗</a>
+      <h2>Let’s build something<br>electromagnetic.</h2>
+      <a class="email" href="mailto:siva2002t@gmail.com">
+        siva2002t@gmail.com ↗
+      </a>
     </section>
   </main>
 
   <footer>
     <p>© <span id="year"></span> Tummalapalli Siva Krishna</p>
     <div>
-      <!-- Replace these # links with your profile URLs. -->
       <a href="#">LinkedIn ↗</a>
       <a href="#">GitHub ↗</a>
       <a href="#top">Back to top ↑</a>
